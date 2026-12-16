@@ -1521,3 +1521,16 @@ button {
 #selected-addons-list button {
     padding-top: 3px !important;
 }
+.selected-addon-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+.addon-remove {
+    flex-shrink: 0;
+    touch-action: manipulation;
+}

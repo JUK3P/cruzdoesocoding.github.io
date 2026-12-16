@@ -163,6 +163,7 @@ document.addEventListener("click", function (event) {
 });
 
 
+
 // =====================================
 // ADDITIONAL SERVICE SELECTION
 // =====================================
@@ -216,73 +217,71 @@ function updateSelectedAddons() {
         addonsList.textContent = "No additional services selected.";
         addonsTotal.textContent = "";
 
-        return;
-    }
+    } else {
 
-    addonEntries.forEach(function (addon) {
+        addonEntries.forEach(function (addon) {
 
-        const name = addon[0];
-        const price = addon[1].price;
-        const quantity = addon[1].quantity;
+            const name = addon[0];
+            const price = addon[1].price;
+            const quantity = addon[1].quantity;
 
-        const row = document.createElement("div");
-        row.style.display = "flex";
-        row.style.justifyContent = "space-between";
-        row.style.alignItems = "center";
-        row.style.gap = "12px";
-        row.style.marginTop = "10px";
+            const row = document.createElement("div");
+            row.className = "selected-addon-row";
 
-        const details = document.createElement("span");
+            const details = document.createElement("span");
 
-        details.textContent =
-            name + " × " + quantity + " — $" +
-            (price * quantity).toFixed(2);
+            details.textContent =
+                name + " × " + quantity + " — $" +
+                (price * quantity).toFixed(2);
 
-        const removeButton = document.createElement("button");
+            const removeButton = document.createElement("button");
 
-        removeButton.type = "button";
-        removeButton.textContent = "−";
-        removeButton.setAttribute(
-            "aria-label",
-            "Remove one " + name
-        );
+            removeButton.type = "button";
+            removeButton.className = "addon-remove";
+            removeButton.textContent = "−";
 
-        removeButton.style.padding = "5px 12px";
-        removeButton.style.cursor = "pointer";
+            removeButton.setAttribute(
+                "aria-label",
+                "Remove one " + name
+            );
 
-        removeButton.addEventListener("click", function () {
+            removeButton.addEventListener("click", function () {
 
-            const current = selectedAddons.get(name);
+                const current = selectedAddons.get(name);
 
-            current.quantity--;
+                current.quantity--;
 
-            if (current.quantity <= 0) {
-                selectedAddons.delete(name);
-            }
+                if (current.quantity <= 0) {
+                    selectedAddons.delete(name);
+                }
 
-            updateSelectedAddons();
+                updateSelectedAddons();
+
+            });
+
+            row.appendChild(details);
+            row.appendChild(removeButton);
+
+            addonsList.appendChild(row);
 
         });
 
-        row.appendChild(details);
-        row.appendChild(removeButton);
+        addonsTotal.textContent =
+            "Additional services total: $" + total.toFixed(2);
 
-        addonsList.appendChild(row);
+        addonsInput.value = addonEntries.map(function (addon) {
+            return addon[0] + " × " + addon[1].quantity +
+                " = $" + (addon[1].price * addon[1].quantity).toFixed(2);
+        }).join(", ") + " | Total: $" + total.toFixed(2);
 
-    });
-
-    addonsTotal.textContent =
-        "Additional services total: $" + total.toFixed(2);
-
-    addonsInput.value = addonEntries.map(function (addon) {
-        return addon[0] + " × " + addon[1].quantity +
-            " = $" + (addon[1].price * addon[1].quantity).toFixed(2);
-    }).join(", ") + " | Total: $" + total.toFixed(2);
+    }
 
     addonButtons.forEach(function (button) {
 
         const addon = selectedAddons.get(button.dataset.addon);
         const quantity = addon ? addon.quantity : 0;
+
+        button.classList.toggle("selected", quantity > 0);
 
         button.querySelector(".addon-action").textContent =
             quantity > 0
