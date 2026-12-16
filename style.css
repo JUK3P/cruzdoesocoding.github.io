@@ -1265,3 +1265,259 @@ button {
         padding: 20px;
     }
 }
+
+/* =====================================
+   ADDITIONAL SERVICES
+===================================== */
+
+.additional-services {
+    margin-top: 55px;
+    padding: 40px;
+    background: #101813;
+    border: 1px solid rgba(16, 185, 129, 0.18);
+    border-radius: 18px;
+}
+
+.additional-services-heading {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 35px;
+}
+
+.additional-services-heading h3 {
+    font-size: 28px;
+    margin: 12px 0;
+    color: #F5F7F5;
+}
+
+.additional-services-heading p {
+    color: #929C95;
+    line-height: 1.7;
+}
+
+
+.additional-services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    width: 100%;
+}
+
+.additional-service-card {
+    width: 100%;
+    min-height: 230px;
+    padding: 35px;
+    background: #17221B;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+}
+
+.additional-service-card p {
+    color: #929C95;
+    line-height: 1.7;
+    font-size: 14px;
+    flex-grow: 1;
+}
+
+.additional-service-card:hover {
+    transform: translateY(-4px);
+    border-color: #10B981;
+}
+
+.additional-service-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    background: rgba(16, 185, 129, 0.12);
+    color: #34D399;
+    border-radius: 10px;
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+.additional-service-card h4 {
+    color: #F5F7F5;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.additional-service-card p {
+    color: #929C95;
+    line-height: 1.7;
+    font-size: 14px;
+    min-height: 48px;
+}
+
+.additional-service-card strong {
+    display: block;
+    color: #34D399;
+    font-size: 27px;
+    margin-top: 22px;
+}
+
+.additional-service-card strong span {
+    color: #929C95;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+@media (max-width: 700px) {
+    .additional-services {
+        padding: 25px 18px;
+    }
+
+    .additional-services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .additional-service-card {
+        padding: 23px;
+    }
+}
+
+/* =====================================
+   ADD-ON BUTTON INTERACTIONS
+===================================== */
+
+.addon-select {
+    font-family: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.addon-select.selected {
+    border-color: #10B981;
+    background: rgba(16, 185, 129, 0.10);
+    box-shadow: 0 0 0 1px #10B981;
+}
+
+.addon-action {
+    display: block;
+    margin-top: 20px;
+    color: #34D399;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.addon-select.selected .addon-action {
+    color: #F5F7F5;
+}
+
+.addon-select:focus-visible {
+    outline: 2px solid #34D399;
+    outline-offset: 4px;
+}
+
+/* =====================================
+   SELECTED ADD-ONS IN INQUIRY FORM
+===================================== */
+
+.selected-addons {
+    margin: 20px 0;
+    padding: 20px;
+    background: #101813;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: 12px;
+}
+
+.selected-addons p {
+    color: #929C95;
+    font-size: 14px;
+    margin-top: 10px;
+    line-height: 1.6;
+}
+
+.selected-addons strong {
+    display: block;
+    color: #34D399;
+    font-size: 15px;
+    margin-top: 12px;
+}
+/* =====================================
+   ADD-ON REMOVE BUTTONS
+===================================== */
+
+.addon-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    margin-right: 9px;
+
+    background: #17221B;
+    color: #34D399;
+
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 500;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.addon-remove:hover {
+    background: rgba(16, 185, 129, 0.15);
+    border-color: #10B981;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+.addon-remove:focus-visible {
+    outline: 2px solid #34D399;
+    outline-offset: 3px;
+}
+/* FORCE EVERGLADE STYLING ON REMOVE BUTTONS */
+
+#selected-addons-list button {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+
+    background-color: #17221B !important;
+    color: #34D399 !important;
+
+    border: 1px solid #10B981 !important;
+    border-radius: 9px !important;
+
+    width: 34px;
+    height: 34px;
+
+    font-family: inherit !important;
+    font-size: 20px !important;
+    font-weight: 600 !important;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#selected-addons-list button:hover {
+    background-color: #10B981 !important;
+    color: #FFFFFF !important;
+    border-color: #34D399 !important;
+}
+#selected-addons-list button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    line-height: 1 !important;
+    text-align: center !important;
+    vertical-align: middle;
+}
+
+#selected-addons-list button {
+    font-family: Arial, sans-serif !important;
+    font-size: 20px !important;
+    font-weight: 400 !important;
+}
+#selected-addons-list button {
+    padding-top: 3px !important;
+}

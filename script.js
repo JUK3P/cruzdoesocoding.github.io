@@ -162,6 +162,137 @@ document.addEventListener("click", function (event) {
 
 });
 
+
+// =====================================
+// ADDITIONAL SERVICE SELECTION
+// =====================================
+
+const addonButtons = document.querySelectorAll(".addon-select");
+
+const selectedAddons = new Map();
+
+const addonsInput = document.getElementById("selected-addons-input");
+const addonsList = document.getElementById("selected-addons-list");
+const addonsTotal = document.getElementById("selected-addons-total");
+
+addonButtons.forEach(function (button) {
+
+    button.addEventListener("click", function () {
+
+        const addonName = button.dataset.addon;
+        const addonPrice = Number(button.dataset.price);
+
+        const existing = selectedAddons.get(addonName);
+
+        if (existing) {
+            existing.quantity++;
+        } else {
+            selectedAddons.set(addonName, {
+                price: addonPrice,
+                quantity: 1
+            });
+        }
+
+        updateSelectedAddons();
+
+    });
+
+});
+
+
+function updateSelectedAddons() {
+
+    const addonEntries = Array.from(selectedAddons.entries());
+
+    const total = addonEntries.reduce(function (sum, addon) {
+        return sum + addon[1].price * addon[1].quantity;
+    }, 0);
+
+    addonsList.innerHTML = "";
+
+    if (addonEntries.length === 0) {
+
+        addonsInput.value = "None";
+        addonsList.textContent = "No additional services selected.";
+        addonsTotal.textContent = "";
+
+        return;
+    }
+
+    addonEntries.forEach(function (addon) {
+
+        const name = addon[0];
+        const price = addon[1].price;
+        const quantity = addon[1].quantity;
+
+        const row = document.createElement("div");
+        row.style.display = "flex";
+        row.style.justifyContent = "space-between";
+        row.style.alignItems = "center";
+        row.style.gap = "12px";
+        row.style.marginTop = "10px";
+
+        const details = document.createElement("span");
+
+        details.textContent =
+            name + " × " + quantity + " — $" +
+            (price * quantity).toFixed(2);
+
+        const removeButton = document.createElement("button");
+
+        removeButton.type = "button";
+        removeButton.textContent = "−";
+        removeButton.setAttribute(
+            "aria-label",
+            "Remove one " + name
+        );
+
+        removeButton.style.padding = "5px 12px";
+        removeButton.style.cursor = "pointer";
+
+        removeButton.addEventListener("click", function () {
+
+            const current = selectedAddons.get(name);
+
+            current.quantity--;
+
+            if (current.quantity <= 0) {
+                selectedAddons.delete(name);
+            }
+
+            updateSelectedAddons();
+
+        });
+
+        row.appendChild(details);
+        row.appendChild(removeButton);
+
+        addonsList.appendChild(row);
+
+    });
+
+    addonsTotal.textContent =
+        "Additional services total: $" + total.toFixed(2);
+
+    addonsInput.value = addonEntries.map(function (addon) {
+        return addon[0] + " × " + addon[1].quantity +
+            " = $" + (addon[1].price * addon[1].quantity).toFixed(2);
+    }).join(", ") + " | Total: $" + total.toFixed(2);
+
+    addonButtons.forEach(function (button) {
+
+        const addon = selectedAddons.get(button.dataset.addon);
+        const quantity = addon ? addon.quantity : 0;
+
+        button.querySelector(".addon-action").textContent =
+            quantity > 0
+                ? "✓ Added (" + quantity + ") · Click to add more"
+                : "＋ Add to inquiry";
+
+    });
+
+}
+
 // =====================================
 // FORMSPREE AJAX + THANK YOU REDIRECT
 // =====================================
