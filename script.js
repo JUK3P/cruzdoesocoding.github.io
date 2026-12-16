@@ -1,13 +1,15 @@
 
 // =====================================
-// CRUZ DOES CODING
+// EVERGLADE WEB STUDIO
 // WEBSITE INTERACTIONS
 // =====================================
 
 const menuToggle = document.getElementById("menu-toggle");
 const navLinks = document.getElementById("nav-links");
 
+// =====================================
 // MOBILE NAVIGATION
+// =====================================
 
 if (menuToggle && navLinks) {
 
@@ -97,6 +99,69 @@ if ("IntersectionObserver" in window) {
 }
 
 
+
+ // =====================================
+ // PACKAGE SELECTION
+ // =====================================
+
+document.addEventListener("click", function (event) {
+
+    const button = event.target.closest(".package-select");
+
+    if (!button) return;
+
+    const packageName = button.dataset.package;
+    const packagePrice = button.dataset.price;
+
+    const selectedPackageName = document.getElementById(
+        "selected-package-name"
+    );
+
+    const selectedPackagePrice = document.getElementById(
+        "selected-package-price"
+    );
+
+    const selectedPackageBox = document.getElementById(
+        "selected-package"
+    );
+
+    const selectedPackageInput = document.getElementById(
+        "selected-package-input"
+    );
+
+    const selectedPriceInput = document.getElementById(
+        "selected-price-input"
+    );
+
+    if (
+        !packageName ||
+        !packagePrice ||
+        !selectedPackageName ||
+        !selectedPackagePrice ||
+        !selectedPackageInput ||
+        !selectedPriceInput
+    ) {
+        console.error("Package selection failed.");
+        return;
+    }
+
+    selectedPackageName.textContent = packageName;
+
+    selectedPackagePrice.textContent =
+        "Starting price: " + packagePrice;
+
+    selectedPackageInput.value = packageName;
+
+    selectedPriceInput.value = packagePrice;
+
+    if (selectedPackageBox) {
+        selectedPackageBox.classList.add("active");
+    }
+
+    console.log("Selected package:", packageName, packagePrice);
+
+});
+
 // =====================================
 // FORMSPREE AJAX + THANK YOU REDIRECT
 // =====================================
@@ -149,7 +214,9 @@ if (inquiryForm) {
 
         } catch (error) {
 
-            alert("Unable to submit your inquiry. Please check your internet connection and try again.");
+            alert(
+                "Unable to submit your inquiry. Please check your internet connection and try again."
+            );
 
             if (submitButton) {
                 submitButton.disabled = false;
@@ -162,4 +229,4 @@ if (inquiryForm) {
 
 }
 
-console.log("Cruz Does Coding website loaded successfully!");
+console.log("Everglade Web Studio website loaded successfully!");

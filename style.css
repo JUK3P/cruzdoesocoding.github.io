@@ -1212,3 +1212,56 @@ button {
         gap: 15px;
     }
 }
+/* =====================================
+   CLIENT PACKAGE SELECTION
+===================================== */
+
+.selected-package {
+    margin-bottom: 30px;
+    padding: 24px;
+    background: linear-gradient(145deg, #10251B, #080D0A);
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    border-radius: 7px;
+}
+
+.selected-package-label {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.selected-package h4 {
+    color: var(--white);
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.selected-package p {
+    color: var(--gray);
+    font-size: 13px;
+}
+
+.selected-package.active {
+    border-color: var(--gold);
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.08);
+}
+
+.pricing-note h3 {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.package-select {
+    text-decoration: none;
+}
+
+@media (max-width: 650px) {
+    .selected-package {
+        padding: 20px;
+    }
+}

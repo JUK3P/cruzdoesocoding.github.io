@@ -65,9 +65,9 @@
 </p>
 
         <div class="hero-buttons">
-            <a href="#portfolio" class="btn btn-primary">
-                Explore Our Work
-            </a>
+           <a href="#work" class="btn btn-primary">
+    Explore My Work
+</a>
 
             <a href="#contact" class="btn btn-secondary">
                 Start a Project
@@ -191,9 +191,12 @@
                         <li>One revision round</li>
                     </ul>
 
-                    <a href="#contact" class="button secondary-button">
-                        Get Started →
-                    </a>
+                   <a href="#contact"
+   class="button secondary-button package-select"
+   data-package="Starter"
+   data-price="$99">
+    Request This Package →
+</a>
 
                 </div>
 
@@ -219,9 +222,12 @@
                         <li>Two revision rounds</li>
                     </ul>
 
-                    <a href="#contact" class="button primary-button">
-                        Get Started →
-                    </a>
+                    <a href="#contact"
+   class="button primary-button package-select"
+   data-package="Professional"
+   data-price="$199">
+    Request This Package →
+</a>
 
                 </div>
 
@@ -235,7 +241,7 @@
 
                     <p class="pricing-description">
                         An advanced website experience with expanded pages, enhanced functionality, and a polished storefront design.
-
+                    </p>
                     <ul>
                         <li>Up to 8 pages</li>
                         <li>Advanced custom design</li>
@@ -245,15 +251,17 @@
                         <li>Three revision rounds</li>
                     </ul>
 
-                    <a href="#contact" class="button secondary-button">
-                        Get Started →
-                    </a>
+                   <a href="#contact"
+   class="button secondary-button package-select"
+   data-package="Premium"
+   data-price="$349">
+    Request This Package →
+</a>
 
                 </div>
 
-            </div>
-
-            <p class="pricing-note">
+           
+            <div class="pricing-note">
                 <h3>IMPORTANT NOTICE</h3>
                 All packages are starting prices. Final project pricing
                 depends on features, requirements, and project complexity.
@@ -262,7 +270,7 @@
                 wish to have a custom domain, you will have to use my default
                 github website domain. Please contact me for a custom quote if
                 your project requires additional features or functionality.
-            </p>
+            </div>
 
         </section>
 
@@ -548,6 +556,13 @@
 
                 </div>
 
+<div class="selected-package" id="selected-package" aria-live="polite">
+    <span class="selected-package-label">SELECTED PACKAGE</span>
+    <h4 id="selected-package-name">No package selected</h4>
+    <p id="selected-package-price">
+        You can also submit a custom project inquiry.
+    </p>
+</div>
 
                 <form
                     class="inquiry-form"
@@ -561,7 +576,9 @@
                         name="_subject"
                         value="New Everglade Web Studio Project Inquiry"
                     >
+<input type="hidden" name="selected_package" id="selected-package-input" value="Custom Inquiry">
 
+<input type="hidden" name="starting_price" id="selected-price-input" value="Not specified">
 
                     <div class="form-row">
 
